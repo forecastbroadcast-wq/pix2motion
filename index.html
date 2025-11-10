@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Picture to Animation Studio 🎬</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+    }
+    .card {
+      border: none;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .btn-whatsapp {
+      background-color: #25D366;
+      border: none;
+      color: white;
+    }
+    .btn-whatsapp:hover {
+      background-color: #1da955;
+    }
+    .pricing-card {
+      background: white;
+      color: black;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    .pricing-card h4 {
+      color: #2575fc;
+      font-weight: bold;
+    }
+    .pricing-card .price {
+      font-size: 2rem;
+      color: #6a11cb;
+      font-weight: 700;
+    }
+    textarea {
+      resize: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <h1 class="fw-bold">🎨 Picture to Animation Studio</h1>
+      <p class="lead">Transform your photos into eye-catching animations! Choose your plan below 👇</p>
+    </div>
+
+    <div class="row text-dark mb-5">
+      <div class="col-md-4 mb-4">
+        <div class="pricing-card">
+          <h4>🧪 Trial</h4>
+          <p class="price">KSh 10</p>
+          <p>6 seconds animation<br>No music</p>
+          <button class="btn btn-primary select-plan w-100" data-plan="Trial" data-amount="10">Choose Trial</button>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="pricing-card">
+          <h4>🎞️ Standard</h4>
+          <p class="price">KSh 50</p>
+          <p>10 seconds animation<br>With effects</p>
+          <button class="btn btn-primary select-plan w-100" data-plan="Standard" data-amount="50">Choose Standard</button>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="pricing-card">
+          <h4>🌟 Premium</h4>
+          <p class="price">KSh 100</p>
+          <p>20 seconds animation<br>With transitions + music</p>
+          <button class="btn btn-primary select-plan w-100" data-plan="Premium" data-amount="100">Choose Premium</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card p-4 text-dark">
+          <h4 class="text-center mb-4 fw-bold text-primary">Submit Your Idea</h4>
+          <form id="ideaForm">
+            <input type="hidden" id="plan" value="">
+            <input type="hidden" id="amount" value="">
+            <div class="mb-3">
+              <label class="form-label">Your Name</label>
+              <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Your WhatsApp Number</label>
+              <input type="tel" id="number" class="form-control" placeholder="e.g. 07XXXXXXXX" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Your Animation Idea</label>
+              <textarea id="idea" class="form-control" rows="4" placeholder="Describe your animation idea..." required></textarea>
+            </div>
+            <div class="text-center mb-3">
+              <p class="fw-bold text-primary mb-1">💰 Paybill: 247247</p>
+              <p class="fw-bold text-primary">Account Number: 1090186882069</p>
+              <small class="text-muted">Pay the amount for your selected package, then click below to send your idea.</small>
+            </div>
+            <div class="text-center">
+              <button type="submit" class="btn btn-whatsapp btn-lg w-100 mt-3">Send Idea via WhatsApp</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const planButtons = document.querySelectorAll('.select-plan');
+    planButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('plan').value = btn.dataset.plan;
+        document.getElementById('amount').value = btn.dataset.amount;
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        alert(`You selected the ${btn.dataset.plan} plan (KSh ${btn.dataset.amount}).`);
+      });
+    });
+
+    document.getElementById('ideaForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = encodeURIComponent(document.getElementById('name').value.trim());
+      const number = encodeURIComponent(document.getElementById('number').value.trim());
+      const idea = encodeURIComponent(document.getElementById('idea').value.trim());
+      const plan = encodeURIComponent(document.getElementById('plan').value.trim());
+      const amount = encodeURIComponent(document.getElementById('amount').value.trim());
+
+      if (!plan || !amount) {
+        alert('Please select a plan first.');
+        return;
+      }
+
+      const message = `Hello!%20I%20have%20paid%20KSh${amount}%20to%20Paybill%20247247%20(Account%201090186882069)%20for%20the%20${plan}%20plan.%0A%0AName:%20${name}%0AWhatsApp:%20${number}%0AIdea:%20${idea}`;
+      const whatsappURL = `https://wa.me/254796624813?text=${message}`;
+
+      window.open(whatsappURL, '_blank');
+    });
+  </script>
+</body>
+</html>
